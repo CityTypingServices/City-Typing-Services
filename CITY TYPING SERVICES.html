@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CITY TYPING SERVICES</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f8fc;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #1d4ed8;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1d4ed8;
+    }
+    label {
+      font-weight: 500;
+      display: block;
+      margin-top: 12px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    textarea {
+      margin-top: 20px;
+      width: 100%;
+      height: 250px;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      resize: none;
+    }
+    .note {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .contact {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .contact a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      background: #10b981;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+    .contact a:hover {
+      background: #059669;
+    }
+    .footer {
+      background: #f3f4f6;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      margin-top: 30px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    CITY TYPING SERVICES
+  </header>
+
+  <div class="container">
+    <h2>Leave & License Quotation Calculator</h2>
+    <form id="calcForm">
+      <label>Duration (in months):</label>
+      <input type="number" id="months" required min="1">
+
+      <label>Refundable Security Deposit (₹):</label>
+      <input type="number" id="refundable" required min="0">
+
+      <label>Non-Refundable Security Deposit (₹):</label>
+      <input type="number" id="nonRefundable" required min="0">
+
+      <label>Fixed Monthly Rent (₹):</label>
+      <input type="number" id="rent" required min="0">
+
+      <label>Police Verification:</label>
+      <select id="policeVerification" required>
+        <option value="">-- Select --</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <button type="button" onclick="calculate()">Generate Quotation</button>
+    </form>
+
+    <textarea id="output" readonly placeholder="Your quotation will appear here..."></textarea>
+    <button onclick="copyQuotation()">Copy Quotation</button>
+
+    <p class="note"><b>Note:</b> ₹1000 for Registration & Stamp Duty and ₹300 for Handling Charges are government charges, subject to change by the Government of Maharashtra.</p>
+    <p class="note">This calculator is provided by CITY TYPING SERVICES for your convenience. Charges are subject to change as per government regulations.</p>
+
+    <div class="contact">
+      <a href="tel:8104978382">📞 Call Us</a>
+      <a href="https://wa.me/918104978382" target="_blank">💬 WhatsApp Us</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    Shop No. 18/A, Bharat Bazaar, Gandhi Nagar, Worli, Mumbai - 400018
+  </div>
+
+<script>
+function calculate() {
+  let months = parseInt(document.getElementById('months').value);
+  let refundable = parseFloat(document.getElementById('refundable').value);
+  let nonRefundable = parseFloat(document.getElementById('nonRefundable').value);
+  let rent = parseFloat(document.getElementById('rent').value);
+  let police = document.getElementById('policeVerification').value;
+
+  if (!months || isNaN(refundable) || isNaN(nonRefundable) || isNaN(rent) || police === "") {
+    alert("Please fill in all fields correctly.");
+    return;
+  }
+
+  // Formula:
+  let A = rent * months;
+  let B = nonRefundable;
+  let C = 0.10 * refundable * (months / 12);
+  let D = A + B + C;
+  let E = 0.0025 * D; // Stamp Duty = 0.25% of D
+
+  let regStamp = 1000;
+  let handling = 300;
+  let service = 999;
+  let policeCharge = (police === "Yes") ? 500 : 0;
+
+  let total = E + regStamp + handling + service + policeCharge;
+
+  let quotation = `Thank you for choosing CITY TYPING SERVICES. Below is your estimated quotation for the Leave & License Agreement:\n\n`;
+  quotation += `Duration: ${months} months\n`;
+  quotation += `Monthly Rent: ₹${rent}\n`;
+  quotation += `Refundable Deposit: ₹${refundable}\n`;
+  quotation += `Non-Refundable Deposit: ₹${nonRefundable}\n`;
+  quotation += `Police Verification: ${police} (₹${policeCharge})\n\n`;
+
+  quotation += `Breakdown of Charges:\n`;
+  quotation += `Stamp Duty (0.25% of D): ₹${E.toFixed(2)}\n`;
+  quotation += `Registration & Stamp Duty Charges (Govt): ₹${regStamp}\n`;
+  quotation += `Handling Charges (Govt): ₹${handling}\n`;
+  quotation += `Service Charges: ₹${service}\n`;
+  quotation += `Police Verification Charges: ₹${policeCharge}\n\n`;
+
+  quotation += `Total Payable: ₹${total.toFixed(2)}`;
+
+  document.getElementById('output').value = quotation;
+}
+
+function copyQuotation() {
+  let text = document.getElementById('output');
+  text.select();
+  text.setSelectionRange(0, 99999);
+  document.execCommand('copy');
+  alert("Quotation copied to clipboard!");
+}
+</script>
+
+</body>
+</html>
